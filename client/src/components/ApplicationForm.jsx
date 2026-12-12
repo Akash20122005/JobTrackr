@@ -40,11 +40,14 @@ export default function ApplicationForm({ application, onSubmit, onCancel }) {
     setError("");
 
     try {
+      // Send only fields accepted by the backend.
+      // The application ID is already included in the update URL.
       await onSubmit({
-        ...values,
         company: values.company.trim(),
         role: values.role.trim(),
+        status: values.status,
         interviewDate: values.interviewDate || null,
+        notes: values.notes,
       });
     } catch (submitError) {
       setError(submitError.message);
